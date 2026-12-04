@@ -1,0 +1,42 @@
+/*
+ * src/theme/variables.scss · Colores de la marca AKAVEN
+ * Azul #1551A9 · Amarillo #FCD739 · Verde #8CC342 (tomados de los fondos del logo)
+ * (Reto semana 01: aquí se cambió --ion-color-primary del violeta al azul AKAVEN)
+ */
+:root {
+  /* Azul: color principal */
+  --ion-color-primary: #1551A9;
+  --ion-color-primary-rgb: 21, 81, 169;
+  --ion-color-primary-contrast: #ffffff;
+  --ion-color-primary-contrast-rgb: 255, 255, 255;
+  --ion-color-primary-shade: #124795;
+  --ion-color-primary-tint: #2c62b2;
+
+  /* Amarillo: barra superior y botones de acción */
+  --ion-color-secondary: #FCD739;
+  --ion-color-secondary-rgb: 252, 215, 57;
+  --ion-color-secondary-contrast: #0d2f63;
+  --ion-color-secondary-contrast-rgb: 13, 47, 99;
+  --ion-color-secondary-shade: #debd32;
+  --ion-color-secondary-tint: #fcdb4d;
+
+  /* Verde: confirmaciones y ventas */
+  --ion-color-tertiary: #8CC342;
+  --ion-color-tertiary-rgb: 140, 195, 66;
+  --ion-color-tertiary-contrast: #10290a;
+  --ion-color-tertiary-contrast-rgb: 16, 41, 10;
+  --ion-color-tertiary-shade: #7bac3a;
+  --ion-color-tertiary-tint: #98c955;
+
+  /* Rojo: descuentos y borrar */
+  --ion-color-danger: #D92632;
+  --ion-color-danger-rgb: 217, 38, 50;
+  --ion-color-danger-contrast: #ffffff;
+  --ion-color-danger-contrast-rgb: 255, 255, 255;
+  --ion-color-danger-shade: #bf212c;
+  --ion-color-danger-tint: #dd3c47;
+
+  --ion-font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+  --ion-background-color: #ffffff;
+  --ion-text-color: #14233d;
+}

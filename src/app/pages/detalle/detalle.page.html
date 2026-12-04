@@ -1,0 +1,34 @@
+<!-- detalle.page.html · Detalle de un producto -->
+<ion-header class="ion-no-border">
+  <ion-toolbar color="secondary">
+    <ion-buttons slot="start"><ion-back-button defaultHref="/tabs/productos"></ion-back-button></ion-buttons>
+    <ion-title>Producto #{{ id() }}</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  @if (producto(); as p) {
+    <div [class]="'vitrina cat-' + p.categoria">
+      @if (foto(p.nombre); as f) { <img [src]="f" [alt]="p.nombre" /> } @else { <span>{{ iniciales(p.nombre) }}</span> }
+    </div>
+    <div class="tarjeta ficha">
+      <small>{{ p.categoria }}</small>
+      <h2>{{ p.nombre }}</h2>
+      <p class="precio">{{ p.precio | currency: 'PEN' : 'S/ ' }}</p>
+      <p>Stock: <strong [class.poco]="p.stock < 5">{{ p.stock }}</strong> unidades</p>
+      <p>Valor en stock: <strong>{{ p.precio * p.stock | currency: 'PEN' : 'S/ ' }}</strong></p>
+      <p><ion-note>Registrado el {{ p.creadoEn | date: 'dd/MM/yyyy HH:mm' }}</ion-note></p>
+    </div>
+    <!-- routerLink con parámetro: abre el formulario en modo edición -->
+    <div class="ion-padding-horizontal">
+      <ion-button expand="block" shape="round" color="secondary" [routerLink]="['/editar', p.id]">
+        <ion-icon slot="start" name="create"></ion-icon> Editar
+      </ion-button>
+      <ion-button expand="block" shape="round" color="danger" fill="outline" (click)="eliminar()">
+        <ion-icon slot="start" name="trash"></ion-icon> Eliminar
+      </ion-button>
+    </div>
+  } @else {
+    <p class="ion-padding"><ion-note>No existe un producto con id {{ id() }}.</ion-note></p>
+  }
+</ion-content>

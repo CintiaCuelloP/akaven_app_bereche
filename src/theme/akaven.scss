@@ -1,0 +1,134 @@
+/* akaven.scss · Diseño de la tienda: se puede copiar tal cual a los siguientes proyectos */
+
+/* ---------- Efecto de inicio ---------- */
+.splash { position: fixed; inset: 0; z-index: 100000; background: #1551A9; overflow: hidden; transition: opacity .5s; }
+.splash.salir { opacity: 0; pointer-events: none; }
+.splash img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; clip-path: circle(0% at 50% 50%); }
+.splash { animation: latido 3.2s ease-out forwards; }
+.splash img.activo { opacity: 1; animation: ola .65s ease-out forwards; }
+@keyframes ola { from { clip-path: circle(0% at 50% 50%); } to { clip-path: circle(100% at 50% 50%); } }
+@keyframes latido { from { transform: scale(.85); } to { transform: scale(1.12); } }
+
+/* ---------- Cabecera ---------- */
+.barra { display: flex; align-items: center; gap: 10px; padding: 8px 12px; }
+.barra .logo { width: 46px; height: 46px; border-radius: 50%; border: 3px solid #fff; object-fit: cover; }
+.buscador { flex: 1; display: flex; align-items: center; gap: 8px; background: #fff; border-radius: 10px; padding: 0 12px; height: 42px; color: #667; }
+.buscador input { border: 0; outline: 0; width: 100%; font-size: 15px; background: transparent; color: #14233d; }
+.buscador:focus-within { box-shadow: 0 0 0 2px #1551A9; }
+.carrito { position: relative; background: none; border: 0; padding: 6px; font-size: 28px; color: #0d2f63; }
+.carrito span { position: absolute; top: -2px; right: -4px; min-width: 20px; height: 20px; border-radius: 10px; background: #1551A9; color: #fff; font-size: 12px; font-weight: 700; line-height: 20px; }
+.entrega { display: flex; align-items: center; gap: 10px; padding: 8px 14px; background: #fff; box-shadow: 0 2px 6px rgba(0,0,0,.08); }
+.entrega ion-icon { font-size: 24px; color: #1551A9; }
+.entrega strong, .entrega small { display: block; font-size: 13px; }
+
+/* ---------- Carruseles ---------- */
+.carrusel { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.carrusel::-webkit-scrollbar, .productos::-webkit-scrollbar { display: none; }
+.diapo { flex: 0 0 100%; scroll-snap-align: start; padding: 10px 12px 0; box-sizing: border-box; }
+.promo { display: flex; align-items: center; justify-content: space-between; height: 118px; border-radius: 14px; overflow: hidden; }
+.promo > div { padding: 0 6px 0 16px; }
+.promo h2 { margin: 0 0 4px; font-size: 21px; font-weight: 800; }
+.promo p { margin: 0; font-size: 13px; }
+.promo img { width: 42%; height: 100%; object-fit: cover; }
+.promo.azul { background: #1551A9; color: #fff; }
+.promo.azul h2 { color: #FCD739; }
+.promo.verde { background: #8CC342; color: #10290a; }
+.promo.amarillo { background: #FCD739; color: #0d2f63; }
+.afiche { position: relative; height: 400px; border-radius: 14px; overflow: hidden; background: #FCD739; }
+.afiche img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.afiche .fondo { object-fit: cover; filter: blur(18px); transform: scale(1.2); opacity: .75; }
+.afiche .frente { object-fit: contain; }
+.puntos { display: flex; justify-content: center; gap: 7px; padding: 8px 0; }
+.puntos button { width: 8px; height: 8px; padding: 0; border: 0; border-radius: 50%; background: #c5cfe0; }
+.puntos button.activo { background: #1551A9; transform: scale(1.35); }
+
+/* ---------- Secciones y productos ---------- */
+.titulo { margin: 18px 16px 10px; font-size: 18px; font-weight: 800; }
+.titulo::after { content: ''; display: block; width: 34px; height: 4px; margin-top: 5px; border-radius: 2px; background: #8CC342; }
+.productos { display: flex; gap: 12px; overflow-x: auto; padding: 4px 14px 12px; scrollbar-width: none; }
+.producto { position: relative; flex: 0 0 150px; border: 1px solid #e8ecf3; border-radius: 14px; padding: 10px; }
+.producto img { display: block; width: 100%; height: 118px; object-fit: contain; margin: 18px 0 8px; }
+.producto p { margin: 2px 0; font-size: 12px; }
+.producto .nombre { min-height: 34px; }
+.producto .marca { color: #6b7688; }
+.producto .precio { color: #D92632; font-weight: 800; font-size: 14px; }
+.producto s { color: #8a93a3; font-weight: 400; font-size: 11px; }
+.descuento { position: absolute; top: 10px; left: 0; background: #D92632; color: #fff; font-size: 12px; font-weight: 700; padding: 3px 7px; border-radius: 0 6px 6px 0; }
+.mas { position: absolute; top: 8px; right: 8px; width: 34px; height: 34px; border-radius: 50%; border: 0; background: #FCD739; color: #0d2f63; font-size: 22px; display: grid; place-items: center; z-index: 1; }
+.vacio { margin: 8px 2px; color: #6b7688; }
+
+/* ---------- Mi tienda ---------- */
+.tarjeta { margin: 0 14px 14px; padding: 14px; border-radius: 18px; background: #fff; border: 1px solid #e8ecf3; box-shadow: 0 6px 18px rgba(21,81,169,.12); }
+.tarjeta h4 { margin: 0 0 8px; font-size: 16px; font-weight: 700; }
+.tarjeta h4 ion-icon { vertical-align: -3px; color: #1551A9; }
+.centrada { text-align: center; }
+.contador { margin: 4px 0 10px; font-size: 54px; font-weight: 800; color: #1551A9; }
+.contador.verde { color: #4d7d17; }
+
+/* ---------- Barra inferior ---------- */
+.menu { display: flex; background: #fff; padding-bottom: env(safe-area-inset-bottom); border-top: 1px solid #e8ecf3; }
+.menu button { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 8px 0; border: 0; background: none; color: #6b7688; font-size: 12px; }
+.menu ion-icon { font-size: 23px; }
+.menu button.activo { color: #1551A9; font-weight: 700; }
+.menu button.activo ion-icon { background: #FCD739; border-radius: 12px; padding: 2px 14px; }
+
+/* ---------- Semana 02: accesos, catálogo y ciclo de vida ---------- */
+.accesos { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding: 4px 14px; }
+.accesos a { display: flex; flex-direction: column; gap: 2px; padding: 14px; border-radius: 14px; text-decoration: none; }
+.accesos ion-icon { font-size: 28px; }
+.accesos span { font-size: 12px; }
+.accesos .azul { background: #1551A9; color: #fff; }
+.accesos .verde { background: #8CC342; color: #10290a; }
+.franja { display: flex; align-items: center; justify-content: space-between; margin: 12px 12px 0; height: 90px; border-radius: 14px; overflow: hidden; background: #1551A9; color: #fff; }
+.franja > div { padding: 0 8px 0 16px; }
+.franja h2 { margin: 0 0 4px; font-size: 19px; font-weight: 800; color: #FCD739; }
+.franja p { margin: 0; font-size: 12px; }
+.franja img { width: 38%; height: 100%; object-fit: cover; }
+.rango { padding: 12px 18px 0; font-size: 14px; }
+.rango ion-range { --bar-background-active: #8CC342; --knob-background: #1551A9; --pin-background: #1551A9; --pin-color: #fff; }
+.dato { background: #fff8d6; border-radius: 14px; padding: 10px 6px; text-align: center; }
+.dato strong { display: block; font-size: 20px; color: #1551A9; }
+.dato span { font-size: 12px; color: #6b7688; }
+.lista-productos { padding-bottom: 90px; }
+.avatar { display: flex; align-items: center; justify-content: center; width: 46px; height: 46px; border-radius: 12px; overflow: hidden; font-weight: 700; font-size: 14px; }
+.avatar img { width: 100%; height: 100%; object-fit: cover; border-radius: 0; }
+.cat-Abarrotes { background: #FCD739; color: #0d2f63; }
+.cat-Bebidas { background: #1551A9; color: #fff; }
+.cat-Lácteos { background: #dbe6f8; color: #1551A9; }
+.cat-Limpieza { background: #8CC342; color: #10290a; }
+.visitas { margin: 0 0 14px; text-align: center; }
+
+/* ---------- Semana 03: pestañas, detalle, formulario y perfil ---------- */
+.pestanas { --background: #fff; }
+.pestanas ion-tab-button { --color: #6b7688; --color-selected: #1551A9; }
+.pestanas ion-tab-button.tab-selected ion-icon { background: #FCD739; border-radius: 12px; padding: 2px 14px; }
+.vitrina { display: grid; place-items: center; height: 220px; margin: 12px 14px; border-radius: 18px; font-size: 64px; font-weight: 800; }
+.vitrina img { max-height: 200px; max-width: 90%; border-radius: 14px; }
+.ficha h2 { margin: 2px 0 4px; font-weight: 800; }
+.ficha small { color: #6b7688; }
+.ficha .precio { margin: 4px 0; font-size: 30px; font-weight: 800; color: #D92632; }
+.ficha .poco { color: #D92632; }
+.origen { display: block; margin-bottom: 12px; font-size: 13px; }
+.saludo { display: flex; align-items: center; gap: 12px; padding: 16px; }
+.saludo img { width: 56px; height: 56px; border-radius: 50%; }
+.saludo h2 { margin: 0; font-size: 18px; }
+.saludo strong { color: #1551A9; }
+.opciones ion-icon { color: #1551A9; }
+.ayuda { display: flex; align-items: center; gap: 12px; margin-top: 14px; }
+.ayuda ion-icon { font-size: 32px; color: #1551A9; }
+.ayuda strong, .ayuda span { display: block; font-size: 13px; }
+
+/* ---------- MiTiendita ---------- */
+.barra .buscar { flex: 1; padding: 0; --background: #fff; --border-radius: 10px; --box-shadow: none; --color: #14233d; }
+.resumen { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; padding: 10px 12px 0; }
+.resumen div { background: #fff8d6; border-radius: 14px; padding: 10px 4px; text-align: center; }
+.resumen b { display: block; font-size: 20px; color: #1551A9; }
+.resumen span { font-size: 12px; color: #6b7688; }
+.encabezado { display: flex; align-items: center; justify-content: space-between; padding-right: 10px; }
+.precio-fila { color: #D92632; font-weight: 700; }
+.cat-Otros { background: #eceff4; color: #14233d; }
+.vacio { text-align: center; padding: 40px 20px; color: #6b7688; }
+.vacio ion-icon { font-size: 64px; }
+.franja.formulario { margin: 0 0 16px; }
+.alerta-stock { margin: 12px 0; text-align: center; }
+.alerta-stock .contador { color: #D92632; }

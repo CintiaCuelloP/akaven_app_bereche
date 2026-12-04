@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">AKAVEN Tiendita</string>
+    <string name="title_activity_main">AKAVEN Tiendita</string>
+    <string name="package_name">pe.edu.iestpgilda.mitiendita</string>
+    <string name="custom_url_scheme">pe.edu.iestpgilda.mitiendita</string>
+</resources>
