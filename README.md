@@ -1,6 +1,6 @@
-# AKAVEN Tiendita (sesión maratón MiTiendita)
+# AKAVEN Tiendita - app 1 de classroom
 
-App de práctica con CRUD de productos y celular por USB, con el diseño AKAVEN.
+App de práctica con CRUD de productos y celular por USB, con el diseño AKAVEN. 
 
 ## Instalar en el celular por USB
 1. En el celular activa Opciones de desarrollador y Depuración USB.
@@ -21,9 +21,9 @@ App de práctica con CRUD de productos y celular por USB, con el diseño AKAVEN.
 - Datos del celular, vibrar y mensaje a la consola: pestaña Mi celular
 - Reto 1, filtro por categoría: Productos
 - Reto 2, ordenar por precio o nombre: Productos
-- Reto 3, stock bajo (menor a 5): Mi celular
+- Reto 3, stock bajo: Mi celular
 - Reto 4, vibrar al registrar con stock bajo: `registrar.page.ts`
 - Reto 5, nombre "AKAVEN Tiendita" e ícono propio
 - Entrega pendiente: captura desde el celular y subir a GitHub
 
-Los banners son publicidad de Metro: reemplazarlos por banners propios antes de publicar la app.
+Los banners son borradores, el diseño puede cambiar :v
