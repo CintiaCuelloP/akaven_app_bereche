@@ -1,0 +1,30 @@
+### peticiones_dummyjson.http · Prueba la API ANTES de programar
+### VS Code + extensión "REST Client": pulsa "Send Request" sobre cada petición
+@api = https://dummyjson.com
+
+### Primera página (12 productos, solo algunos campos)
+GET {{api}}/products?limit=12&skip=0&select=id,title,price,thumbnail,rating
+
+### Segunda página
+GET {{api}}/products?limit=12&skip=12&select=id,title,price
+
+### Ordenados por precio (menor a mayor)
+GET {{api}}/products?limit=5&sortBy=price&order=asc&select=title,price
+
+### Un producto completo (imágenes, reseñas, envío…)
+GET {{api}}/products/1
+
+### Buscar
+GET {{api}}/products/search?q=phone&limit=5
+
+### Categorías (para el menú lateral)
+GET {{api}}/products/categories
+
+### Productos de una categoría
+GET {{api}}/products/category/laptops?limit=5
+
+### Crear un pedido (POST simulado: responde como si lo guardara)
+POST {{api}}/carts/add
+Content-Type: application/json
+
+{ "userId": 1, "products": [ { "id": 1, "quantity": 2 }, { "id": 5, "quantity": 1 } ] }

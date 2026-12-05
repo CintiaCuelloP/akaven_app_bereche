@@ -9,7 +9,7 @@
 <ion-content>
   @if (producto(); as p) {
     <div [class]="'vitrina cat-' + p.categoria">
-      @if (foto(p.nombre); as f) { <img [src]="f" [alt]="p.nombre" /> } @else { <span>{{ iniciales(p.nombre) }}</span> }
+      @if (foto(p.nombre, p.imagen); as f) { <img [src]="f" [alt]="p.nombre" /> } @else { <span>{{ iniciales(p.nombre) }}</span> }
     </div>
     <div class="tarjeta ficha">
       <small>{{ p.categoria }}</small>

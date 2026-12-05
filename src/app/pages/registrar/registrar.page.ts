@@ -11,10 +11,11 @@ import { Component, OnInit, inject, input } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import {
   IonHeader, IonToolbar, IonTitle, IonContent, IonButtons, IonBackButton, IonInput, IonSelect, IonSelectOption,
-  IonButton, IonIcon, NavController, ToastController,
+  IonButton, IonIcon, IonSpinner, NavController, ToastController,
 } from '@ionic/angular/standalone';
 import { addIcons } from 'ionicons';
-import { save } from 'ionicons/icons';
+import { save, images, camera, trash } from 'ionicons/icons';
+import { achicarImagen } from '../../utils/imagen';
 import { Haptics } from '@capacitor/haptics';
 import { ProductosService } from '../../services/productos.service';
 import { CATEGORIAS, ProductoNuevo } from '../../models/producto';
@@ -23,7 +24,7 @@ import { CATEGORIAS, ProductoNuevo } from '../../models/producto';
   selector: 'app-registrar',
   templateUrl: './registrar.page.html',
   imports: [FormsModule, IonHeader, IonToolbar, IonTitle, IonContent, IonButtons, IonBackButton, IonInput, IonSelect,
-    IonSelectOption, IonButton, IonIcon],
+    IonSelectOption, IonButton, IonIcon, IonSpinner],
 })
 export class RegistrarPage implements OnInit {
   private servicio = inject(ProductosService);
@@ -39,12 +40,15 @@ export class RegistrarPage implements OnInit {
 
   get editando(): boolean { return !!this.id(); }
 
-  constructor() { addIcons({ save }); }
+  /** Mientras se procesa la foto elegida */
+  procesandoFoto = false;
+
+  constructor() { addIcons({ save, images, camera, trash }); }
 
   async ngOnInit(): Promise<void> {
     await this.servicio.cargar();
     const p = this.editando ? this.servicio.buscar(Number(this.id())) : undefined;   // Number(): la URL trae texto
-    if (p) this.datos = { nombre: p.nombre, categoria: p.categoria, precio: p.precio, stock: p.stock };
+    if (p) this.datos = { nombre: p.nombre, categoria: p.categoria, precio: p.precio, stock: p.stock, imagen: p.imagen };
   }
 
   async guardar(): Promise<void> {
@@ -69,7 +73,34 @@ export class RegistrarPage implements OnInit {
     this.nav.navigateRoot('/tabs/productos');           // vuelve a la lista
   }
 
+  /**
+   * FOTO: se ejecuta cuando eliges una imagen (galería o cámara).
+   * <input type="file"> funciona en el navegador y también en el celular (Capacitor abre la galería o la cámara).
+   */
+  async alElegirFoto(evento: Event): Promise<void> {
+    const input = evento.target as HTMLInputElement;
+    const archivo = input.files?.[0];
+    input.value = '';                                  // permite volver a elegir la misma foto
+    if (!archivo) return;
+    if (!archivo.type.startsWith('image/')) {
+      (await this.toast.create({ message: 'Elige un archivo de imagen', duration: 1800, color: 'warning' })).present();
+      return;
+    }
+    this.procesandoFoto = true;
+    try {
+      this.datos = { ...this.datos, imagen: await achicarImagen(archivo) };   // la achicamos antes de guardarla
+    } catch {
+      (await this.toast.create({ message: 'No se pudo leer la foto', duration: 1800, color: 'danger' })).present();
+    } finally {
+      this.procesandoFoto = false;
+    }
+  }
+
+  quitarFoto(): void {
+    this.datos = { ...this.datos, imagen: undefined };
+  }
+
   private vacio(): ProductoNuevo {
-    return { nombre: '', categoria: 'Abarrotes', precio: 0, stock: 0 };
+    return { nombre: '', categoria: 'Abarrotes', precio: 0, stock: 0, imagen: undefined };
   }
 }

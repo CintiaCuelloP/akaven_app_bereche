@@ -34,10 +34,16 @@
 
   <div class="encabezado">
     <h3 class="titulo">Mis productos</h3>
-    <!-- Reto 2: ordenar -->
-    <ion-button size="small" fill="outline" shape="round" (click)="cambiarOrden()">
-      <ion-icon slot="start" name="swap-vertical"></ion-icon> {{ nombreOrden[orden()] }}
-    </ion-button>
+    <div class="acciones-lista">
+      <!-- Exportar: genera un PDF con lo que se ve en la lista (respeta búsqueda, categoría y orden) -->
+      <ion-button size="small" shape="round" color="primary" (click)="exportarPdf()" [disabled]="!filtrados().length">
+        <ion-icon slot="start" name="document-text"></ion-icon> PDF
+      </ion-button>
+      <!-- Reto 2: ordenar -->
+      <ion-button size="small" fill="outline" shape="round" (click)="cambiarOrden()">
+        <ion-icon slot="start" name="swap-vertical"></ion-icon> {{ nombreOrden[orden()] }}
+      </ion-button>
+    </div>
   </div>
 
   <ion-list class="lista-productos">
@@ -47,7 +53,7 @@
       <ion-item-sliding #fila>
         <ion-item [routerLink]="['/producto', p.id]" [detail]="true">
           <div slot="start" [class]="'avatar cat-' + p.categoria">
-            @if (foto(p.nombre); as f) { <img [src]="f" alt="" /> } @else { {{ iniciales(p.nombre) }} }
+            @if (foto(p.nombre, p.imagen); as f) { <img [src]="f" alt="" /> } @else { {{ iniciales(p.nombre) }} }
           </div>
           <ion-label>
             <h2>{{ p.nombre }}</h2>

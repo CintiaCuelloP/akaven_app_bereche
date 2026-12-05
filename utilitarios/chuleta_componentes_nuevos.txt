@@ -1,0 +1,53 @@
+CHULETA · COMPONENTES Y NAVEGACIÓN NUEVOS (MiCatálogo)
+=====================================================
+MENÚ LATERAL + SPLIT PANE (app.component.html)
+  <ion-split-pane contentId="main">
+    <ion-menu contentId="main"> … <ion-menu-toggle><ion-item routerLink="/x" routerDirection="root"> … </ion-menu>
+    <ion-router-outlet id="main"></ion-router-outlet>
+  </ion-split-pane>
+  En cada página: <ion-buttons slot="start"><ion-menu-button></ion-menu-button></ion-buttons>
+
+SCROLL INFINITO
+  <ion-infinite-scroll (ionInfinite)="cargarMas($event)" [disabled]="!hayMas()">
+    <ion-infinite-scroll-content loadingText="Cargando…"></ion-infinite-scroll-content>
+  </ion-infinite-scroll>
+  cargarMas(e: InfiniteScrollCustomEvent) { …agregar página… ; e.target.complete(); }   ← ¡no olvides complete()!
+
+SKELETON (mientras carga)
+  <ion-skeleton-text [animated]="true" style="width: 60%"></ion-skeleton-text>
+
+GRID RESPONSIVE
+  <ion-grid><ion-row><ion-col size="6" size-md="4" size-lg="3"> … </ion-col></ion-row></ion-grid>
+
+ACTION SHEET (por código)
+  const h = await this.actionSheet.create({ header: 'Ordenar', buttons: [{ text: 'Precio', handler: () => … }, { text: 'Cancelar', role: 'cancel' }] });
+  await h.present();
+
+POPOVER (en el HTML)
+  <ion-button [id]="'mas-' + id()">⋮</ion-button>                       ← id ÚNICO
+  <ion-popover [trigger]="'mas-' + id()" [dismissOnSelect]="true"><ng-template> … </ng-template></ion-popover>
+
+SEGMENTO + @switch
+  <ion-segment [value]="seccion()" (ionChange)="seccion.set($any($event.detail.value))"> <ion-segment-button value="a">…
+  @switch (seccion()) { @case ('a') { … } @case ('b') { … } }
+
+ACORDEÓN
+  <ion-accordion-group [multiple]="true" [value]="['uno']">
+    <ion-accordion value="uno"><ion-item slot="header">Título</ion-item><div slot="content">…</div></ion-accordion>
+  </ion-accordion-group>
+
+MODAL TIPO HOJA (por código)
+  const m = await this.modalCtrl.create({ component: MiComponente, breakpoints: [0, 0.5, 0.9], initialBreakpoint: 0.9, handle: true, expandToScroll: false });
+  await m.present();                      ⚠️ no llames "modal" a una propiedad del componente del modal
+
+LOADING
+  const l = await this.loadingCtrl.create({ message: 'Enviando…' }); await l.present(); … await l.dismiss();   ← ciérralo SIEMPRE (también si falla)
+
+COMPONENTE PROPIO
+  producto = input.required<Producto>();   agregar = output<Producto>();   this.agregar.emit(p);
+  <app-tarjeta-producto [producto]="p" (agregar)="alAgregar($event)" />
+
+HTTPCLIENT
+  main.ts → provideHttpClient(withFetch())
+  await firstValueFrom(this.http.get<Tipo>(url, { params: new HttpParams().set('limit', 12) }))
+  await firstValueFrom(this.http.post<Tipo>(url, cuerpo))

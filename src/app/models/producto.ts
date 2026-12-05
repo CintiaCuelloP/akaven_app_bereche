@@ -9,6 +9,7 @@ export interface Producto {
   precio: number;        // en soles
   stock: number;         // unidades disponibles
   creadoEn: string;      // fecha de registro (texto ISO: 2026-11-19T10:30:00.000Z)
+  imagen?: string;       // foto subida por el usuario (texto "data:image/jpeg;base64,..."). ? = opcional
 }
 
 /** Solo se permiten estas categorías (tipo "unión") */

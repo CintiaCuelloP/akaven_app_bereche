@@ -1,0 +1,28 @@
+<!-- tarjeta-producto.component.html · Una tarjeta del catálogo -->
+<ion-card>
+  <!-- Solo la foto y el título llevan al detalle: así el botón del carrito no abre el detalle por error -->
+  <div class="enlace" [routerLink]="['/articulo', producto().id]">
+  <div class="foto">
+    <!-- ion-img: carga la imagen SOLO cuando aparece en pantalla (ahorra datos) -->
+    <ion-img [src]="producto().thumbnail" [alt]="producto().title"></ion-img>
+    @if (producto().discountPercentage >= 10) {
+      <ion-badge color="danger" class="oferta">-{{ producto().discountPercentage.toFixed(0) }}%</ion-badge>
+    }
+  </div>
+  <ion-card-content>
+    <h3>{{ producto().title }}</h3>
+    <app-estrellas [valor]="producto().rating" />
+  </ion-card-content>
+  </div>
+  <ion-card-content class="abajo">
+    <div class="fila">
+      <div>
+        <b class="precio">{{ precioFinal(producto()) | currency: 'USD' }}</b>
+        @if (producto().discountPercentage >= 1) { <s>{{ producto().price | currency: 'USD' }}</s> }
+      </div>
+      <ion-button size="small" fill="clear" (click)="alTocarAgregar()" aria-label="Agregar al carrito">
+        <ion-icon slot="icon-only" name="cart-outline"></ion-icon>
+      </ion-button>
+    </div>
+  </ion-card-content>
+</ion-card>

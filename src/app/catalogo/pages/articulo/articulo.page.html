@@ -1,0 +1,128 @@
+<!-- detalle.page.html -->
+<ion-header>
+  <ion-toolbar color="secondary">
+    <ion-buttons slot="start"><ion-back-button defaultHref="/tabs/catalogo"></ion-back-button></ion-buttons>
+    <ion-title>{{ producto()?.title ?? 'Producto' }}</ion-title>
+    <app-boton-carrito slot="end" />
+    <ion-buttons slot="end">
+      <!-- El id del botón debe ser ÚNICO: por eso le agregamos el id del producto -->
+      <ion-button [id]="'mas-' + id()" aria-label="Más opciones"><ion-icon slot="icon-only" name="ellipsis-vertical"></ion-icon></ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<!-- POPOVER: se abre al tocar el botón cuyo id es "trigger" · dismissOnSelect: se cierra al elegir -->
+<ion-popover [trigger]="'mas-' + id()" [dismissOnSelect]="true">
+  <ng-template>
+    <ion-list lines="none">
+      <ion-item [button]="true" [detail]="false" (click)="compartir()"><ion-icon slot="start" name="share-social"></ion-icon>Compartir</ion-item>
+      <ion-item [button]="true" [detail]="false" (click)="verCategoria()"><ion-icon slot="start" name="pricetag"></ion-icon>Ver categoría</ion-item>
+      <ion-item [button]="true" [detail]="false" (click)="buscarSimilares()"><ion-icon slot="start" name="search"></ion-icon>Buscar similares</ion-item>
+    </ion-list>
+  </ng-template>
+</ion-popover>
+
+<ion-content>
+  @if (producto(); as p) {
+    <!-- GALERÍA deslizable con puntitos -->
+    <div class="galeria" (scroll)="alDeslizar($event)">
+      @for (img of p.images; track img) { <img [src]="img" [alt]="p.title" /> }
+    </div>
+    @if (p.images.length > 1) {
+      <div class="mc-puntos">@for (img of p.images; track img; let i = $index) { <span [class.activo]="i === fotoActual()"></span> }</div>
+    }
+
+    <div class="ion-padding cabecera">
+      <ion-note>{{ p.brand ?? p.category }}</ion-note>
+      <h1>{{ p.title }}</h1>
+      <app-estrellas [valor]="p.rating" />
+      <div class="precios">
+        <span class="precio">{{ precio() | currency: 'USD' }}</span>
+        @if (p.discountPercentage >= 1) {
+          <s>{{ p.price | currency: 'USD' }}</s>
+          <ion-badge color="danger">-{{ p.discountPercentage.toFixed(0) }}%</ion-badge>
+        }
+      </div>
+      <ion-chip [color]="p.stock > 10 ? 'success' : 'warning'">{{ p.availabilityStatus }} · {{ p.stock }} en stock</ion-chip>
+    </div>
+
+    <!-- SEGMENTO: tres "pestañas internas" dentro de la misma pantalla -->
+    <ion-segment [value]="seccion()" (ionChange)="cambiarSeccion($event)" class="ion-padding-horizontal">
+      <ion-segment-button value="descripcion"><ion-label>Descripción</ion-label></ion-segment-button>
+      <ion-segment-button value="detalles"><ion-label>Detalles</ion-label></ion-segment-button>
+      <ion-segment-button value="resenas"><ion-label>Reseñas ({{ p.reviews.length }})</ion-label></ion-segment-button>
+    </ion-segment>
+
+    @switch (seccion()) {
+      @case ('descripcion') {
+        <div class="ion-padding">
+          <p>{{ p.description }}</p>
+          @for (t of p.tags; track t) { <ion-chip outline>#{{ t }}</ion-chip> }
+        </div>
+      }
+      @case ('detalles') {
+        <!-- ACORDEÓN: multiple = se pueden abrir varias a la vez · value = la que inicia abierta -->
+        <ion-accordion-group [multiple]="true" [value]="['envio']">
+          <ion-accordion value="envio">
+            <ion-item slot="header"><ion-icon slot="start" name="cube"></ion-icon><ion-label>Envío</ion-label></ion-item>
+            <div class="ion-padding" slot="content">{{ p.shippingInformation }} · Pedido mínimo: {{ p.minimumOrderQuantity }} unidad(es)</div>
+          </ion-accordion>
+          <ion-accordion value="garantia">
+            <ion-item slot="header"><ion-icon slot="start" name="shield-checkmark"></ion-icon><ion-label>Garantía</ion-label></ion-item>
+            <div class="ion-padding" slot="content">{{ p.warrantyInformation }}</div>
+          </ion-accordion>
+          <ion-accordion value="devolucion">
+            <ion-item slot="header"><ion-icon slot="start" name="return-down-back"></ion-icon><ion-label>Devoluciones</ion-label></ion-item>
+            <div class="ion-padding" slot="content">{{ p.returnPolicy }}</div>
+          </ion-accordion>
+          <ion-accordion value="medidas">
+            <ion-item slot="header"><ion-icon slot="start" name="resize"></ion-icon><ion-label>Medidas y peso</ion-label></ion-item>
+            <div class="ion-padding" slot="content">{{ p.dimensions.width }} × {{ p.dimensions.height }} × {{ p.dimensions.depth }} cm · {{ p.weight }} kg</div>
+          </ion-accordion>
+        </ion-accordion-group>
+      }
+      @case ('resenas') {
+        <ion-list>
+          @for (r of p.reviews; track $index) {
+            <ion-item>
+              <!-- AVATAR con iniciales -->
+              <ion-avatar slot="start" class="mc-avatar">{{ iniciales(r.reviewerName) }}</ion-avatar>
+              <ion-label class="ion-text-wrap">
+                <h3>{{ r.reviewerName }}</h3>
+                <app-estrellas [valor]="r.rating" [mostrarNumero]="false" />
+                <p>{{ r.comment }}</p>
+                <p><ion-note>{{ r.date | date: 'dd/MM/yyyy' }}</ion-note></p>
+              </ion-label>
+            </ion-item>
+          } @empty { <p class="ion-padding"><ion-note>Aún no hay reseñas.</ion-note></p> }
+        </ion-list>
+      }
+    }
+  } @else if (error()) {
+    <div class="estado"><ion-icon name="cloud-offline-outline"></ion-icon><p>No se pudo cargar el producto.</p><ion-button (click)="ngOnInit()">Reintentar</ion-button></div>
+  } @else {
+    <!-- Esqueleto mientras llega -->
+    <ion-skeleton-text [animated]="true" style="width: 100%; height: 300px; margin: 0"></ion-skeleton-text>
+    <div class="ion-padding">
+      <ion-skeleton-text [animated]="true" style="width: 40%"></ion-skeleton-text>
+      <ion-skeleton-text [animated]="true" style="width: 80%; height: 24px"></ion-skeleton-text>
+      <ion-skeleton-text [animated]="true" style="width: 30%; height: 28px"></ion-skeleton-text>
+    </div>
+  }
+</ion-content>
+
+@if (producto()) {
+  <!-- FOOTER fijo: cantidad + agregar -->
+  <ion-footer>
+    <ion-toolbar>
+      <div class="pie">
+        <div class="cantidad">
+          <ion-button fill="outline" size="small" (click)="sumar(-1)" aria-label="Menos"><ion-icon slot="icon-only" name="remove"></ion-icon></ion-button>
+          <b>{{ cantidad() }}</b>
+          <ion-button fill="outline" size="small" (click)="sumar(1)" aria-label="Más"><ion-icon slot="icon-only" name="add"></ion-icon></ion-button>
+        </div>
+        <ion-button color="tertiary" (click)="agregar()"><ion-icon slot="start" name="cart"></ion-icon>Agregar · {{ precio() * cantidad() | currency: 'USD' }}</ion-button>
+      </div>
+    </ion-toolbar>
+  </ion-footer>
+}
