@@ -9,14 +9,15 @@ import { RouterLink } from '@angular/router';
 import {
   IonHeader, IonToolbar, IonContent, IonSearchbar, IonList, IonItem, IonItemSliding, IonItemOptions,
   IonItemOption, IonLabel, IonBadge, IonIcon, IonFab, IonFabButton, IonRefresher, IonRefresherContent,
-  IonSegment, IonSegmentButton, IonButton, AlertController, ToastController,
+  IonSegment, IonSegmentButton, IonButton, AlertController, ToastController, LoadingController,
 } from '@ionic/angular/standalone';
 import { addIcons } from 'ionicons';
-import { add, trash, cubeOutline, swapVertical } from 'ionicons/icons';
+import { add, trash, cubeOutline, swapVertical, documentText } from 'ionicons/icons';
 import { Banner, CarruselComponent } from '../../components/carrusel.component';
 import { fotoProducto, iniciales } from '../../data/fotos';
 import { Haptics, ImpactStyle } from '@capacitor/haptics';
 import { ProductosService } from '../../services/productos.service';
+import { ExportarService } from '../../services/exportar.service';
 import { CATEGORIAS, Categoria, Producto } from '../../models/producto';
 
 type Orden = 'recientes' | 'nombre' | 'precio';
@@ -32,6 +33,8 @@ export class ProductosPage {
   servicio = inject(ProductosService);
   private alertas = inject(AlertController);
   private toast = inject(ToastController);
+  private cargando = inject(LoadingController);
+  private exportar = inject(ExportarService);
 
   /** Texto del buscador */
   texto = signal('');
@@ -61,7 +64,7 @@ export class ProductosPage {
   });
 
   constructor() {
-    addIcons({ add, trash, cubeOutline, swapVertical });
+    addIcons({ add, trash, cubeOutline, swapVertical, documentText });
     this.servicio.cargar();                 // LISTAR: lee los productos guardados en el celular
   }
 
@@ -96,6 +99,26 @@ export class ProductosPage {
     await Haptics.impact({ style: ImpactStyle.Medium }).catch(() => {});   // vibra en el celular (en la PC no hace nada)
     console.log('Producto eliminado:', p);                                   // míralo en chrome://inspect
     (await this.toast.create({ message: `"${p.nombre}" eliminado`, duration: 1500, color: 'medium' })).present();
+  }
+
+  /** EXPORTAR: arma un PDF con la lista que se está viendo y lo comparte (celular) o descarga (PC) */
+  async exportarPdf(): Promise<void> {
+    const loading = await this.cargando.create({ message: 'Creando PDF…' });
+    await loading.present();
+    try {
+      // Explicamos en el PDF si la lista está filtrada
+      const partes: string[] = [];
+      if (this.categoria() !== 'Todas') partes.push(`Categoría: ${this.categoria()}`);
+      if (this.texto()) partes.push(`búsqueda "${this.texto()}"`);
+      if (this.orden() !== 'recientes') partes.push(`orden: ${this.nombreOrden[this.orden()]}`);
+      const nombre = await this.exportar.productosPdf(this.filtrados(), partes.join(' · ') || undefined);
+      await loading.dismiss();
+      (await this.toast.create({ message: `PDF listo: ${nombre}`, duration: 2000, color: 'success' })).present();
+    } catch (e) {
+      await loading.dismiss();                         // ¡cerrar el loading SIEMPRE, también si falla!
+      console.error('Error al exportar', e);
+      (await this.toast.create({ message: 'No se pudo crear el PDF', duration: 2000, color: 'danger' })).present();
+    }
   }
 
   /** Jalar hacia abajo para refrescar */

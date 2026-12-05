@@ -1,0 +1,54 @@
+<!-- buscar.page.html -->
+<ion-header>
+  <ion-toolbar color="secondary">
+    <ion-buttons slot="start"><ion-menu-button></ion-menu-button></ion-buttons>
+    <ion-title>Buscar</ion-title>
+    <app-boton-carrito slot="end" />
+  </ion-toolbar>
+  <ion-toolbar>
+    <ion-searchbar placeholder="Ej.: phone, laptop, perfume…" [value]="texto()" [debounce]="400"
+                   (ionInput)="alEscribir($event)" [animated]="true"></ion-searchbar>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  @if (texto().length < 2) {
+    <!-- Sin búsqueda: mostramos las recientes como CHIPS -->
+    @if (recientes().length) {
+      <ion-list-header>
+        <ion-label>Búsquedas recientes</ion-label>
+        <ion-button size="small" (click)="borrarRecientes()">Borrar</ion-button>
+      </ion-list-header>
+      <div class="chips">
+        @for (r of recientes(); track r) {
+          <ion-chip (click)="buscar(r)"><ion-icon name="time"></ion-icon><ion-label>{{ r }}</ion-label></ion-chip>
+        }
+      </div>
+    }
+    <div class="estado"><ion-icon name="search-outline"></ion-icon><p>Escribe al menos 2 letras (la API está en inglés).</p></div>
+  } @else if (buscando() && resultados().length === 0) {
+    <div class="estado"><ion-spinner name="crescent"></ion-spinner><p>Buscando "{{ texto() }}"…</p></div>
+  } @else if (error()) {
+    <div class="estado"><p>Sin conexión con la tienda.</p><ion-button (click)="buscar(texto())">Reintentar</ion-button></div>
+  } @else {
+    <ion-list>
+      <ion-list-header><ion-label>{{ total() }} resultados para "{{ texto() }}"</ion-label></ion-list-header>
+      @for (p of resultados(); track p.id) {
+        <ion-item [routerLink]="['/articulo', p.id]" [detail]="true">
+          <ion-thumbnail slot="start"><img [src]="p.thumbnail" [alt]="p.title" loading="lazy" /></ion-thumbnail>
+          <ion-label>
+            <h2>{{ p.title }}</h2>
+            <app-estrellas [valor]="p.rating" />
+            <p>{{ p.category }}</p>
+          </ion-label>
+          <ion-note slot="end" color="primary"><b>{{ precioFinal(p) | currency: 'USD' }}</b></ion-note>
+        </ion-item>
+      } @empty {
+        <div class="estado"><p>No encontramos "{{ texto() }}". Prueba con otra palabra.</p></div>
+      }
+    </ion-list>
+    <ion-infinite-scroll (ionInfinite)="cargarMas($event)" [disabled]="resultados().length >= total()">
+      <ion-infinite-scroll-content></ion-infinite-scroll-content>
+    </ion-infinite-scroll>
+  }
+</ion-content>

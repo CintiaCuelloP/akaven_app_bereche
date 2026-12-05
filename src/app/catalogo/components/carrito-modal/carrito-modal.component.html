@@ -1,0 +1,43 @@
+<!-- carrito-modal.component.html -->
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Mi carrito</ion-title>
+    <ion-buttons slot="end">
+      @if (carrito.unidades() > 0) {
+        <ion-button color="danger" (click)="carrito.vaciar()" aria-label="Vaciar"><ion-icon slot="icon-only" name="trash"></ion-icon></ion-button>
+      }
+      <ion-button (click)="cerrar()" aria-label="Cerrar"><ion-icon slot="icon-only" name="close"></ion-icon></ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <ion-list>
+    @for (i of carrito.items(); track i.producto.id) {
+      <ion-item>
+        <!-- ion-thumbnail: miniatura cuadrada a la izquierda -->
+        <ion-thumbnail slot="start"><img [src]="i.producto.thumbnail" [alt]="i.producto.title" /></ion-thumbnail>
+        <ion-label>
+          <h3>{{ i.producto.title }}</h3>
+          <p>{{ precioFinal(i.producto) | currency: 'USD' }} × {{ i.cantidad }} = <b>{{ precioFinal(i.producto) * i.cantidad | currency: 'USD' }}</b></p>
+        </ion-label>
+        <ion-button slot="end" fill="clear" color="medium" (click)="carrito.cambiar(i.producto.id, -1)" aria-label="Quitar uno"><ion-icon slot="icon-only" name="remove-circle"></ion-icon></ion-button>
+        <ion-button slot="end" fill="clear" (click)="carrito.cambiar(i.producto.id, 1)" aria-label="Agregar uno"><ion-icon slot="icon-only" name="add-circle"></ion-icon></ion-button>
+      </ion-item>
+    } @empty {
+      <div class="mc-vacio"><ion-icon name="cart-outline"></ion-icon><p>Tu carrito está vacío.</p></div>
+    }
+  </ion-list>
+</ion-content>
+
+@if (carrito.unidades() > 0) {
+  <!-- ion-footer: barra fija abajo, siempre visible -->
+  <ion-footer>
+    <ion-toolbar>
+      <div class="ion-padding-horizontal" style="display:flex;align-items:center;justify-content:space-between">
+        <div><ion-note>{{ carrito.unidades() }} unidades</ion-note><br /><span class="total">{{ carrito.total() | currency: 'USD' }}</span></div>
+        <ion-button color="tertiary" (click)="confirmar()">Confirmar pedido</ion-button>
+      </div>
+    </ion-toolbar>
+  </ion-footer>
+}

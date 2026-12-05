@@ -1,0 +1,17 @@
+/* Galería: fila horizontal que "encaja" foto por foto (scroll-snap) */
+.galeria { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; background: #EEF4FC; scrollbar-width: none; }
+.galeria::-webkit-scrollbar { display: none; }
+.galeria img { flex: 0 0 100%; width: 100%; height: 300px; object-fit: contain; scroll-snap-align: center; }
+.mc-puntos { display: flex; justify-content: center; gap: 6px; margin-top: 8px; }
+.mc-puntos span { width: 8px; height: 8px; border-radius: 50%; background: #C9D9F2; transition: all .2s; }
+.mc-puntos span.activo { width: 20px; border-radius: 6px; background: var(--ion-color-primary); }
+.cabecera h1 { font-size: 22px; font-weight: 800; margin: 4px 0; }
+.precios { display: flex; align-items: center; gap: 8px; margin: 8px 0; }
+.precio { font-size: 28px; font-weight: 800; color: var(--ion-color-primary); }
+s { color: var(--ion-color-medium); }
+.mc-avatar { background: var(--ion-color-secondary); color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 14px; }
+.pie { display: flex; align-items: center; justify-content: space-between; padding: 0 10px; gap: 8px; }
+.cantidad { display: flex; align-items: center; gap: 6px; }
+.estado { text-align: center; padding: 50px 24px; color: var(--ion-color-medium); }
+.estado ion-icon { font-size: 64px; }
+ion-segment-button { text-transform: none; font-weight: 600; min-width: auto; }
